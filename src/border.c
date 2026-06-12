@@ -79,9 +79,20 @@ static void border_draw(struct border* border, CGRect frame, struct settings* se
   CGContextSetLineWidth(border->context, settings->border_width);
   CGContextClearRect(border->context, frame);
 
+  // Apps in square_apps draw square regardless of the global style; an
+  // explicit apply-to override on this window still takes precedence.
+  char border_style = (border->style_override
+                       && !border->setting_override.enabled)
+                      ? border->style_override
+                      : settings->border_style;
+
   CGRect path_rect = border->drawing_bounds;
   CGMutablePathRef inner_clip_path = CGPathCreateMutable();
-  if (settings->border_style == BORDER_STYLE_SQUARE
+  if (border->style_override && border_style == BORDER_STYLE_SQUARE) {
+    // The target window itself has square corners — hug its frame directly,
+    // without the inset that masks the rounding of normal macOS windows.
+    CGPathAddRect(inner_clip_path, NULL, CGRectInset(path_rect, 1.0, 1.0));
+  } else if (border_style == BORDER_STYLE_SQUARE
       && settings->border_order == BORDER_ORDER_ABOVE
       && settings->border_width >= BORDER_TSMW) {
     // Inset the frame to overlap the rounding of macOS windows to create a
@@ -100,7 +111,7 @@ static void border_draw(struct border* border, CGRect frame, struct settings* se
   }
   drawing_clip_between_rect_and_path(border->context, frame, inner_clip_path);
 
-  if (settings->border_style == BORDER_STYLE_SQUARE) {
+  if (border_style == BORDER_STYLE_SQUARE) {
     if (color_style.stype == COLOR_STYLE_SOLID
        || color_style.stype == COLOR_STYLE_GLOW) {
       drawing_draw_square_with_inset(border->context,
@@ -115,9 +126,9 @@ static void border_draw(struct border* border, CGRect frame, struct settings* se
                                               -settings->border_width / 2.f);
     }
   } else {
-    float corner_radius = settings->border_style == BORDER_STYLE_ROUND_UNIFORM ? 9.0 : border->radius;
+    float corner_radius = border_style == BORDER_STYLE_ROUND_UNIFORM ? 9.0 : border->radius;
 
-    if (settings->border_style == BORDER_STYLE_ROUND_UNIFORM) {
+    if (border_style == BORDER_STYLE_ROUND_UNIFORM) {
       drawing_draw_rounded_rect_with_inset(border->context,
                                            path_rect,
                                            corner_radius,

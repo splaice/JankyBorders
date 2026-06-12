@@ -77,6 +77,15 @@ Once this list is populated, only applications listed here are considered
 for receiving a border.\& If the whitelist is empty (default) it is inactive.\&
 .PP
 .RE
+\fBsquare_apps=<application_list>\fR
+.RS 4
+The applications specified here are drawn with a square border regardless
+of the global \fIstyle\fR, hugging the window frame directly.\& Use this for
+apps whose windows have square corners (the exception on macOS), e.\&g.\&
+square_apps="Emacs,X11.\&bin", while keeping rounded borders everywhere
+else.\& If the list is empty (default) it is inactive.\&
+.PP
+.RE
 If an instance of \fBborders\fR is already running, subsequent invocations will
 update the existing process with the new arguments.\&
 .PP

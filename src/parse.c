@@ -64,6 +64,7 @@ uint32_t parse_settings(struct settings* settings, int count, char** arguments) 
   static char background_color[] = "background_color";
   static char blacklist[] = "blacklist=";
   static char whitelist[] = "whitelist=";
+  static char square_apps[] = "square_apps=";
 
   char order = 'a';
   uint32_t update_mask = 0;
@@ -97,6 +98,12 @@ uint32_t parse_settings(struct settings* settings, int count, char** arguments) 
       settings->whitelist_enabled = parse_list(&settings->whitelist,
                                                arguments[i]
                                                + strlen(whitelist));
+      update_mask |= BORDER_UPDATE_MASK_RECREATE_ALL;
+    }
+    else if (str_starts_with(arguments[i], square_apps)) {
+      settings->square_list_enabled = parse_list(&settings->square_list,
+                                                 arguments[i]
+                                                 + strlen(square_apps));
       update_mask |= BORDER_UPDATE_MASK_RECREATE_ALL;
     }
     else if (sscanf(arguments[i], "width=%f", &settings->border_width) == 1) {

@@ -76,6 +76,11 @@ bool windows_window_create(struct table* windows, uint32_t wid, uint64_t sid) {
 
           border->radius = radius;
           border->inner_radius = radius + 1;
+          border->style_override = (g_settings.square_list_enabled
+                                    && window_in_list(&g_settings.square_list,
+                                                      pid_name_buffer))
+                                   ? BORDER_STYLE_SQUARE
+                                   : 0;
           border->target_wid = wid;
           border->sid = sid;
           border_update(border, false);

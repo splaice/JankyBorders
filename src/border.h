@@ -50,6 +50,9 @@ struct settings {
 
   bool whitelist_enabled;
   struct table whitelist;
+
+  bool square_list_enabled;
+  struct table square_list;
 };
 
 struct event_buffer {
@@ -73,6 +76,7 @@ struct border {
 
   float radius;
   float inner_radius;
+  char style_override;
 
   CGPoint origin;
   CGRect frame;

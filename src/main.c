@@ -43,7 +43,8 @@ struct settings g_settings = { .enabled = true,
                                .border_order = BORDER_ORDER_BELOW,
                                .ax_focus = false,
                                .blacklist_enabled = false,
-                               .whitelist_enabled = false                    };
+                               .whitelist_enabled = false,
+                               .square_list_enabled = false                  };
 
 static TABLE_HASH_FUNC(hash_windows) {
   return *(uint32_t *) key;
@@ -183,6 +184,7 @@ int main(int argc, char** argv) {
 
   table_init(&g_settings.blacklist, 64, hash_blacklist, cmp_blacklist);
   table_init(&g_settings.whitelist, 64, hash_blacklist, cmp_blacklist);
+  table_init(&g_settings.square_list, 64, hash_blacklist, cmp_blacklist);
   g_settings.ax_focus = ax_check_trust(true);
 
   uint32_t update_mask = parse_settings(&g_settings, argc - 1, argv + 1);
