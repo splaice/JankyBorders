@@ -56,8 +56,11 @@ API, thereby being faster than comparable tools.
 	The applications specified here are drawn with a square border regardless
 	of the global _style_, hugging the window frame directly. Use this for
 	apps whose windows have square corners (the exception on macOS), e.g.
-	square_apps="Emacs,X11.bin", while keeping rounded borders everywhere
-	else. If the list is empty (default) it is inactive.
+	square_apps="ghostty,Emacs", while keeping rounded borders everywhere
+	else. Like _blacklist_ and _whitelist_, entries are matched
+	case-sensitively against the process name (see ps -ax -o comm=), which
+	may differ from the app name, e.g. _ghostty_ for Ghostty.app. If the
+	list is empty (default) it is inactive.
 
 If an instance of *borders* is already running, subsequent invocations will
 update the existing process with the new arguments.

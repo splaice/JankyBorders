@@ -82,8 +82,11 @@ for receiving a border.\& If the whitelist is empty (default) it is inactive.\&
 The applications specified here are drawn with a square border regardless
 of the global \fIstyle\fR, hugging the window frame directly.\& Use this for
 apps whose windows have square corners (the exception on macOS), e.\&g.\&
-square_apps="Emacs,X11.\&bin", while keeping rounded borders everywhere
-else.\& If the list is empty (default) it is inactive.\&
+square_apps="ghostty,Emacs", while keeping rounded borders everywhere
+else.\& Like \fIblacklist\fR and \fIwhitelist\fR, entries are matched
+case-sensitively against the process name (see ps -ax -o comm=), which
+may differ from the app name, e.\&g.\& \fIghostty\fR for Ghostty.\&app.\& If the
+list is empty (default) it is inactive.\&
 .PP
 .RE
 If an instance of \fBborders\fR is already running, subsequent invocations will
